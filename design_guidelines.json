@@ -1,0 +1,74 @@
+{
+  "theme": "dark",
+  "archetype": "Swiss & High-Contrast (Archetype 4) customized for Medical Intelligence",
+  "colors": {
+    "background": "#0A0F1E",
+    "surface": "#131C31",
+    "surface_hover": "#1A2642",
+    "border": "#1F2C47",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#9CA3AF",
+    "text_tertiary": "#6B7280",
+    "positive": "#00D4AA",
+    "warning": "#F59E0B",
+    "risk": "#EF4444",
+    "brand_primary": "#00D4AA"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Inter",
+    "h1": "text-3xl sm:text-4xl font-semibold tracking-tight text-white",
+    "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-white",
+    "h3": "text-xl sm:text-2xl font-medium tracking-tight text-white",
+    "h4": "text-lg sm:text-xl font-medium tracking-tight text-white",
+    "body": "text-base text-gray-300 leading-relaxed",
+    "small": "text-sm text-gray-400",
+    "overline": "text-xs font-bold uppercase tracking-[0.2em] text-[#00D4AA]"
+  },
+  "spacing_and_layout": {
+    "grid_system": "The Control Room Grid",
+    "gap": "gap-4 sm:gap-6",
+    "padding": "p-4 sm:p-6 lg:p-8",
+    "container_radius": "rounded-lg",
+    "card_style": "bg-[#131C31] border border-[#1F2C47] rounded-lg p-6"
+  },
+  "surfaces": {
+    "dashboard_cards": "Flat background, 1px subtle border, no shadow. Max 8px border-radius.",
+    "headers": "Solid background with a hard bottom border. NO glassmorphism to prevent visual refraction of clinical data."
+  },
+  "components_strategy": {
+    "charts": "Shadcn Recharts. Trend lines ONLY. No decorative gradients. 2px stroke for lines. Clean, high-signal.",
+    "buttons": "Flat, text-sm font-medium, rounded-md. Primary uses #00D4AA, Secondary uses #1F2C47.",
+    "forms": "Shadcn inputs, selects, and checkboxes. Heavily customized to fit dark theme with #1F2C47 borders.",
+    "tabs": "Shadcn tabs. override h-9 to h-auto. Clean underline style or flat pill style.",
+    "navigation": "Dashboard sidebar or sticky top nav with solid background."
+  },
+  "icons_and_media": {
+    "icon_library": "lucide-react",
+    "image_urls": {
+      "user_avatar": {
+        "url": "https://images.pexels.com/photos/29995740/pexels-photo-29995740.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional user profile avatar"
+      }
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure APCA contrast ratios. Text over dark backgrounds must be legible.",
+    "motion": "Minimalist animations. Respect prefers-reduced-motion.",
+    "testing": "All interactive elements must have data-testid attributes (e.g., data-testid='upload-lab-button')."
+  },
+  "instructions_to_main_agent": [
+    "Build a Left Sidebar navigation (Home, Food Log, Body Data, Lab Results, Risk Intelligence, AI Summary, Profile).",
+    "Use dark theme consistently: bg-[#0A0F1E] for main background, bg-[#131C31] for cards/surfaces.",
+    "Do not use glassmorphism or heavy shadows. Keep it flat, medical, and clinical.",
+    "For charts, use Recharts (Shadcn) with simple line variants. No area gradients. Use #00D4AA, #F59E0B, #EF4444 for trend lines depending on signal.",
+    "AI Body State Narrative on Home should be a prominent, clean text block with high typography focus (Inter body).",
+    "Lab Results screen must include a drag-and-drop file upload zone and an OCR parsing state.",
+    "Risk Intelligence screen should use a Bento-style grid with 5 specific condition panels.",
+    "AI Summary screen should list the last 3 generations as boxy, non-chat cards.",
+    "Ensure 'Inter' font is imported and applied to the body, and 'Outfit' is used for headings. Add Google Fonts links to index.html or import in CSS.",
+    "DO NOT use generic gradients or neon outside of the specific signal colors.",
+    "Every number must have context (e.g., 'HRV: 42ms — 18% below your 30-day average'). Ensure UI logic accommodates these narrative comparisons.",
+    "Always apply data-testid attributes to buttons, inputs, tabs, and interactive elements."
+  ]
+}
