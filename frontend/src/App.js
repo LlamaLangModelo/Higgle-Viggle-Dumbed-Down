@@ -1,53 +1,70 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import Layout from '@/components/Layout';
+import Auth from '@/pages/Auth';
+import Onboarding from '@/pages/Onboarding';
+import Dashboard from '@/pages/Dashboard';
+import FoodLog from '@/pages/FoodLog';
+import BodyData from '@/pages/BodyData';
+import LabResults from '@/pages/LabResults';
+import RiskIntelligence from '@/pages/RiskIntelligence';
+import AISummary from '@/pages/AISummary';
+import Profile from '@/pages/Profile';
+import '@/App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const ProtectedRoute = ({ children }) => {
+  const { token, loading } = useAuth();
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-[#0A0F1E]">
+        <div className="text-gray-400">Loading...</div>
+      </div>
+    );
+  }
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  return token ? children : <Navigate to="/" replace />;
+};
+
+const AppContent = () => {
+  const { token } = useAuth();
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <>
+      <Toaster position="top-right" theme="dark" richColors />
+      <Routes>
+        <Route path="/" element={token ? <Navigate to="/dashboard" replace /> : <Auth />} />
+        <Route path="/onboarding" element={
+          <ProtectedRoute>
+            <Onboarding />
+          </ProtectedRoute>
+        } />
+        <Route path="/" element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }>
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="food-log" element={<FoodLog />} />
+          <Route path="body-data" element={<BodyData />} />
+          <Route path="lab-results" element={<LabResults />} />
+          <Route path="risk-intelligence" element={<RiskIntelligence />} />
+          <Route path="ai-summary" element={<AISummary />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+      </Routes>
+    </>
   );
 };
 
 function App() {
   return (
-    <div className="App">
+    <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AppContent />
       </BrowserRouter>
-    </div>
+    </AuthProvider>
   );
 }
 
